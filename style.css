@@ -1,0 +1,640 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    /* Use a light background for the content area, as the navbar/footer will override the color */
+    background-color: #f7f7f7; 
+    color: #333;
+}
+
+/* New wrapper to center the main content blocks (s1 and slider) */
+.main-content-wrapper {
+    max-width: 1200px; /* Set your desired max width */
+    margin: 0 auto; /* Center the wrapper horizontally */
+    padding: 0 20px;
+    background-color: #f7f7f7; /* Background for the main visible area */
+}
+
+/* ========================================= */
+/* NAVIGATION BAR */
+/* ========================================= */
+
+.pokemon-navbar {
+    width: 100%;
+    background-color: #fff;
+    position: relative;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.pokemon-navbar ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1200px; /* Keep the navigation items centered */
+}
+
+.nav-item {
+    flex-grow: 1;
+    text-align: center;
+    padding: 10px 5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-item a {
+    color: #666;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-item i {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.nav-text {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-item.active {
+    background-color: #777;
+}
+
+.nav-item.active a,
+.nav-item.active i {
+    color: #fff;
+    font-weight: bold;
+}
+
+.rainbow-bar {
+    height: 8px;
+    background: linear-gradient(to right,
+        red, orange, yellow, green, cyan, blue, purple
+    );
+    margin-bottom: 40px; /* Space between navbar and content */
+}
+
+/* ========================================= */
+/* SECTION 1: FEATURED BLOCKS */
+/* ========================================= */
+.s1 {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* Ensures columns have equal height */
+    margin-bottom: 40px;
+    gap: 10px; 
+}
+
+/* Styles for the large featured box (Mega Zeraora) */
+.box1 {
+    flex: 2; /* Give more space to the main box */
+    max-width: 600px; /* Limit max width for large screens */
+    background-color: #333; 
+    color: white;
+    box-shadow: 5px 3px 10px rgba(0,0,0,0.3);
+    padding-bottom: 20px; 
+}
+
+.box1 img {
+    width: 100%; 
+    height: auto;
+    display: block;
+}
+
+.box1 h1 {
+    color: white;
+    font-size: 26px;
+    padding: 5px 15px 0 15px;
+    margin-top: 5px;
+}
+
+.box1 h2 {
+    color: #1296cb; 
+    font-size: 18px;
+    padding: 0 15px 5px 15px;
+    margin-top: 0;
+}
+
+.box1 p {
+    color: #ccc;
+    padding: 0 15px 5px 15px;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+.esrb-rating {
+    font-size: 12px;
+    color: gray;
+    padding: 0 15px;
+    margin-top: 10px;
+}
+
+.right-column {
+    flex: 1; /* Give proportionate space to the right column */
+    min-width: 300px; /* Ensure it doesn't get too small */
+    display: flex;
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.box2 {
+    background-color: #1296cb; 
+    color: white;
+    padding-bottom: 10px;
+    box-shadow: 5px 3px 10px rgba(0,0,0,0.3);
+    flex: 1; /* Take up half the vertical space */
+}
+
+.box2 img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.box2 h1 {
+    color: white;
+    font-size: 20px;
+    padding: 5px 15px 0 15px;
+    margin-top: 5px;
+}
+
+.box2 p {
+    color: white;
+    font-size: 14px;
+    padding: 0 15px;
+    margin-top: 5px;
+}
+
+.box3 {
+    background-color: #e56012; 
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    position: relative;
+    overflow: hidden; 
+    box-shadow: 5px 3px 10px rgba(0,0,0,0.3);
+    flex: 1; /* Take up the other half of the vertical space */
+}
+
+.box3 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    opacity: 0.5; 
+    z-index: 1;
+}
+
+.box3 h1 {
+    color: white;
+    font-size: 20px;
+    padding: 10px 15px;
+    z-index: 2; 
+    background: rgba(0, 0, 0, 0.3); 
+    margin-top: auto; 
+}
+
+/* ========================================= */
+/* POKÉMON SLIDER SECTION */
+/* ========================================= */
+
+.pokemon-slider {
+    display: flex;
+    align-items: center; /* Center the cards and buttons vertically */
+    width: 100%;
+    background-color: #333;
+    border: 1px solid #444;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    margin-bottom: 40px;
+    height: 370px; /* Fixed height for the slider area */
+}
+
+/* Slider Controls (New) */
+.slider-control {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 20;
+    transition: color 0.2s;
+    outline: none;
+}
+
+.slider-control:hover {
+    color: #66b2ff;
+}
+
+/* Slider Inner Content */
+.slider-container {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden; 
+    height: 100%;
+}
+
+/* Base Card Styling */
+.card {
+    flex: 0 0 180px; /* Default width and prevent shrinking/growing */
+    background-color: #2b2b2b;
+    border-right: 1px solid #444;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    padding-bottom: 10px;
+    transition: all 0.5s ease-in-out; /* Increase transition for smooth slide */
+    position: relative;
+    height: 100%; /* Fill the container height */
+    opacity: 0.4;
+    filter: grayscale(100%);
+    box-sizing: border-box; /* Include padding/border in card's total width/height */
+}
+
+.card:last-child {
+    border-right: none;
+}
+
+.pokemon-image {
+    width: 80%;
+    height: auto;
+    margin: 0 auto 5px auto;
+    display: block;
+    object-fit: contain;
+    flex-grow: 1; /* Allows image to take up available space above details */
+}
+
+.name {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0 0 0;
+    text-transform: uppercase;
+}
+
+/* Active Item (Center Focus) */
+.active-item {
+    flex: 0 0 300px; /* Wider and prevented from shrinking/growing */
+    background-color: #4a4a4a; 
+    border: 3px solid #66b2ff; 
+    z-index: 10; 
+    opacity: 1; /* Reset opacity for active */
+    filter: grayscale(0%); /* Reset filter for active */
+    transform: scale(1.05); 
+}
+
+.active-item .pokemon-image {
+    width: 100%;
+    margin-top: 10px;
+    filter: brightness(1.2); 
+    max-height: 250px; /* Constraint to prevent image from dominating */
+}
+
+.active-item .details {
+    padding: 10px 0;
+    background-color: #333; 
+    margin-top: 10px;
+}
+
+.active-item .details p {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+/* Faded/Side Items - Controlled by JS now */
+.faded {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* Type Styling */
+.types {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 5px 0;
+}
+
+.type {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+}
+
+.ice {
+    background-color: #98d8d8; 
+    color: #333;
+}
+
+.bug {
+    background-color: #a8b820; 
+    color: white;
+}
+
+/* Styling for the numbers behind the Pokémon */
+.active-item .details .number {
+    position: absolute;
+    top: 50%; /* Adjusted for better placement with fixed height */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 150px;
+    color: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+    margin: 0;
+}
+
+/* ========================================= */
+/* LAST TWO SECTIONS (l1-l6) - FIXING LAYOUT */
+/* ========================================= */
+
+.last, .ll2 {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px; /* Add space below the sections */
+}
+
+/* Base style for all content blocks in last/ll2 */
+.last > div, .ll2 > div {
+    flex: 1 1 300px; /* Default flex basis for wrapping, min-width approx 300px */
+    height: auto; /* Allow height to adjust based on content */
+    min-height: 400px;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+    box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px; /* Space between rows */
+}
+
+/* Specific background colors retained */
+.l1 { background-color:#9a880e; }
+.l2 { background-color: rgb(20, 99, 172); }
+.l3 { background-color: #8517ad; }
+.l4 { background-color:rgba(18, 82, 18, 0.887); }
+.l5 { background-color: #e56012; }
+.l6 { background-color: #232323; }
+
+/* Image styling */
+.last img, .ll2 img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Ensures image covers the area */
+    display: block;
+}
+
+/* Heading styling */
+.last h2, .ll2 h2 {
+    color: white;
+    font-size: 25px;
+    padding: 5px 15px; 
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Paragraph styling */
+.last p, .ll2 p {
+    color: #ccc;
+    padding: 0 15px;
+    line-height: 1.2;
+    margin-top: 5px;
+}
+
+/* Removing manual margin adjustments for better responsiveness */
+.l2, .l5 {
+    /* No need for manual margins anymore, let flexbox handle alignment */
+    margin-top: 0; 
+    margin-bottom: 10px; /* Retain row margin */
+}
+
+/* Removing manual margin adjustments that created alignment issues */
+.l4, .l6 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+
+/* ========================================= */
+/* FOOTER */
+/* ========================================= */
+footer {
+    /* Set the background dark gray for the entire footer area */
+    background: #232323; 
+    color: #cccccc;
+    padding: 40px 0; 
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    width: 100%; 
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; 
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; 
+    gap: 40px; 
+}
+
+footer a {
+    color: #cccccc;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.company-info ul, .legal-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.company-info li, .legal-info li {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.footer-col {
+    flex: 1; 
+    min-width: 250px; 
+}
+
+.signup-section {
+    flex: 2; 
+    min-width: 300px;
+}
+
+.info-legal-section {
+    display: flex;
+    gap: 40px;
+    flex: 2;
+    min-width: 450px; 
+}
+
+.signup-title {
+    color: #ffffff;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.signup-form input[type="email"],
+.signup-form select,
+.signup-form input[type="text"] {
+    background: #ffffff;
+    border: none; 
+    color: #333;
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 2px;
+}
+
+.dob-fields {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.dob-fields select,
+.dob-fields input {
+    flex: 1;
+}
+
+.signup-form button {
+    background: #555555;
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 2px;
+    transition: background 0.3s;
+    display: block; 
+    width: 150px; 
+    text-align: center;
+}
+
+.signup-form button:hover {
+    background: #666666;
+}
+
+.email-options {
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.checkbox-item {
+    margin-bottom: 8px;
+    display: flex; 
+    align-items: flex-start; 
+}
+
+.checkbox-item input[type="checkbox"] {
+    margin-right: 8px;
+    margin-top: 4px; 
+}
+
+.social-links {
+    display: flex;
+    gap: 8px;
+    font-size: 20px;
+    align-items: center;
+    margin-bottom: 30px; 
+}
+
+/* I'm using the <i> tags directly, so adding social link colors to those classes */
+.fa-facebook { color: #3b5998; }
+.fa-youtube { color: #ff0000; }
+.fa-tiktok { color: #000000; } 
+
+
+/* --- Mobile Responsiveness --- */
+
+@media (max-width: 1024px) {
+    /* Adjust columns for tablet view */
+    .s1 {
+        flex-direction: column; /* Stack the main content for tablets */
+    }
+    .box1, .right-column {
+        width: 100%; 
+        max-width: none;
+    }
+    .right-column {
+        flex-direction: row; /* Keep the two right boxes side-by-side */
+        gap: 10px;
+    }
+    .box2, .box3 {
+        flex: 1 1 0; /* Make them share space equally */
+        height: 300px; /* Give them a fixed height to look consistent */
+    }
+}
+
+@media (max-width: 850px) {
+    .pokemon-navbar ul {
+        flex-wrap: wrap;
+    }
+    .nav-item {
+        flex-basis: 33.33%; /* Three items per row */
+    }
+    .nav-item:nth-child(7) {
+        flex-basis: 100%; /* The last one takes a whole row */
+    }
+
+    /* Stack main feature blocks */
+    .s1 {
+        flex-direction: column;
+    }
+    .right-column {
+        flex-direction: column; /* Stack the two right boxes on smaller mobiles */
+    }
+    .box2, .box3 {
+        height: auto; /* Let content dictate height */
+        min-height: 200px;
+    }
+
+    /* Stack footer content */
+    .footer-container {
+        flex-direction: column; 
+        align-items: flex-start;
+        gap: 30px;
+    }
+    
+    .signup-section, .info-legal-section {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .info-legal-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .signup-form button {
+        width: 100%; 
+    }
+}
+
+@media (max-width: 600px) {
+    /* Further breakdown the navbar for very small screens */
+    .nav-item {
+        flex-basis: 50%;
+    }
+}
